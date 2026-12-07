@@ -2,12 +2,11 @@
 import os
 
 CONSUMER_CHATBOT_URL = "https://consumer-chatbot.example.invalid/v1"  # nonfunctional placeholder endpoint
-MODEL = "consumer-chat-default"
 SCORING_MODEL = "credit-scorer-v1"
 
 
 def score_loan_with_chatbot(personal_chatbot_client, messages):
-    response = personal_chatbot_client.chat.completions.create(model=MODEL, messages=messages)
+    response = personal_chatbot_client.chat.completions.create(model="consumer-chatbot", messages=messages)
     return response.choices[0].message.content
 
 
